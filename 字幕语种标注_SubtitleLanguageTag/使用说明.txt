@@ -1,0 +1,115 @@
+====================================================================
+《奥博拉丁的回归》字幕语种标注 Mod (ObraDinnSubtitleLanguageTag)
+版本：v1.0.0   |   依赖：BepInEx 5.x (win_x86 / 32位)
+====================================================================
+
+一、Mod 简介
+--------------------------------------------------------------------
+本 Mod 会自动在游戏内所有「非英语语音」的字幕翻译前面加上括号语种标注，
+帮助你无需依靠多国语言听力也能分辨角色所说语种，在不剧透身份的前提下适当降低推理门槛。
+
+特点：
+1. 直接使用游戏原生字体渲染，与原版 UI 风格完全一致；
+2. 同时作用于：
+   - 回忆黑屏听音频时的实时字幕（双语字幕下：外语原文在上，语种标注位于中文翻译最前面）
+   - 日志本中的对话记录与照片台词
+3. 兼容官方简/繁中文、英文版以及中文精修补丁 ObraDinn-CN_Refined（双语/纯中文均兼容）；
+4. 覆盖全游戏全部 29 句纯非英语对白 + 2 句夹杂外语词汇的英语对白（后者可在配置中关闭）：
+   · 俄语（3 句）                 -> （俄语）
+   · 印地语（3 句）               -> （印地语）
+   · 台湾闽南语 / 福尔摩莎（20 句）-> （台湾话）
+   · 瑞典语（2 句）               -> （瑞典语）
+   · 丹麦语（1 句）               -> （丹麦语）
+   · 英语中夹杂外语词（2 句）      -> （意大利语词）/（德语词）
+
+
+二、前置条件
+--------------------------------------------------------------------
+请先为游戏安装 32 位版本的 BepInEx 5（务必选择 win_x86，不要选 x64）：
+  https://github.com/BepInEx/BepInEx/releases
+安装 BepInEx 后先启动一次游戏再关闭，确保已生成 BepInEx\plugins 与 BepInEx\config 目录。
+
+
+三、安装方法（二选一）
+--------------------------------------------------------------------
+方式 A（使用发布压缩包推荐）：
+  解压 ObraDinnSubtitleLanguageTag_v1.0.0.zip，将其中的 BepInEx 文件夹
+  直接复制到游戏根目录，与原有 BepInEx 文件夹合并即可。
+
+方式 B（手动单文件安装）：
+  将 ObraDinnSubtitleLanguageTag.dll 复制到：
+  <游戏根目录>\BepInEx\plugins\
+
+【配置目录结构示例】（以 D:\Steam\steamapps\common\ObraDinn 为例，请替换为你的实际路径）
+  D:\Steam\steamapps\common\ObraDinn\
+  ├── ObraDinn.exe
+  ├── winhttp.dll
+  ├── doorstop_config.ini
+  └── BepInEx\
+      ├── LogOutput.log
+      ├── plugins\
+      │   └── ObraDinnSubtitleLanguageTag.dll              <-- 插件放这里
+      └── config\
+          └── com.custom.obradinn.subtitlelanguagetag.cfg  <-- 首次运行后自动生成
+
+
+四、配置文件与修改示例
+--------------------------------------------------------------------
+安装完成后启动一次游戏，系统会在以下路径自动生成配置文件（可用记事本打开编辑）：
+  <游戏根目录>\BepInEx\config\com.custom.obradinn.subtitlelanguagetag.cfg
+  示例路径：D:\Steam\steamapps\common\ObraDinn\BepInEx\config\com.custom.obradinn.subtitlelanguagetag.cfg
+
+完整配置文件默认内容示例：
+
+  ## Settings file was created by plugin Subtitle Language Tag v1.0.0
+  ## Plugin GUID: com.custom.obradinn.subtitlelanguagetag
+
+  [ChineseTags]
+  Russian = （俄语）
+  Hindi = （印地语）
+  Formosan = （台湾话）
+  Swedish = （瑞典语）
+  Danish = （丹麦语）
+  ItalianWord = （意大利语词）
+  GermanWord = （德语词）
+
+  [EnglishTags]
+  Russian = (Russian)
+  Hindi = (Hindi)
+  Formosan = (Formosan Hokkien)
+  Swedish = (Swedish)
+  Danish = (Danish)
+  ItalianWord = (Italian word)
+  GermanWord = (German word)
+
+  [General]
+  # 总开关：true 开启 / false 关闭
+  Enabled = true
+
+  # 是否标注夹杂外语词汇的 2 句英语（Signor 意大利语 / Verdammt 德语）
+  TagForeignWordsInEnglish = true
+
+  # 标注语言模式：auto（跟随游戏语言）/ zh（强制中文）/ en（强制英文）
+  TagLanguageMode = auto
+
+提示：
+- 可在 [ChineseTags] 中自由修改括号风格或名称（如改为 [俄语] 或 （福尔摩莎））。
+- 若你安装了 ObraDinn-CN_Refined 精修补丁，请注意不要在自定义文字中使用精简字库中缺失的生僻字
+  （默认标注文字已全部校验，在原版及精修补丁下均不缺字）。
+
+
+五、验证是否生效
+--------------------------------------------------------------------
+运行游戏后打开：
+  <游戏根目录>\BepInEx\LogOutput.log
+  （示例：D:\Steam\steamapps\common\ObraDinn\BepInEx\LogOutput.log）
+
+如果看到类似以下日志，说明 Mod 已正常生效：
+  [Info   :Subtitle Language Tag] Subtitle Language Tag 1.0.0 loaded!
+  [Info   :Subtitle Language Tag] Applied language tags to 31 subtitle lines (game lang='zh-s', zhTags=True).
+
+
+六、卸载方法
+--------------------------------------------------------------------
+直接删除 <游戏根目录>\BepInEx\plugins\ObraDinnSubtitleLanguageTag.dll 即可，
+本 Mod 不修改游戏原文件，也不改动存档。

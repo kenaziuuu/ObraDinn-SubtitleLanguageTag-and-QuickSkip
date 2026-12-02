@@ -1,0 +1,103 @@
+====================================================================
+《奥博拉丁的回归》快速跳过死亡场景 Mod (ObraDinnQuickSkip)
+版本：v1.0.0   |   依赖：BepInEx 5.x (win_x86 / 32位)
+====================================================================
+
+一、适用场景与功能简介
+--------------------------------------------------------------------
+本 Mod 专为【二周目速通 / 全成就补全】玩家制作。
+（一周目初体验不建议安装，以免跳过原版的音乐演出与翻书仪式感。）
+
+核心功能：
+1. 任意次进入死亡场景均可跳过黑屏音频（包括第一次）：
+   - 解除原版「首次观看无法跳过」限制，第一次进入新尸体回忆时也会显示「跳过」提示，
+     直接按跳过键（空格/鼠标左键）即可立即跳过黑屏音频进入 3D 场景。
+   - 如想连按键都省掉，可在配置文件中将 AutoSkipDialog 改为 true 开启全自动秒跳。
+
+2. 跳过首次死亡场景的强制等待与写日志动画（安全解锁、不坏档、不影响成就）：
+   - 进入 3D 死亡场景的瞬间，直接调用原版相同的存档写入逻辑，立即解锁该场景日志页、
+     解锁对应章节地图、更新区域进度并自动保存。
+   - 若该场景附近有可继续追溯的下一个死者：怀表会立刻允许开启寻尸追踪，不再锁死等待约 1 分钟。
+   - 若该场景没有下一个死者：出口大门直接打开（并播放一声开门提示音），可立刻进门回现实世界。
+   - 随时按 Tab 打开日志本，对应页面已经写入完成，无需观看慢速翻书与墨水浮现动画。
+
+
+二、前置条件
+--------------------------------------------------------------------
+请先为游戏安装 32 位版本的 BepInEx 5（务必选择 win_x86，不要选 x64）：
+  https://github.com/BepInEx/BepInEx/releases
+安装 BepInEx 后先启动一次游戏再关闭，确保已生成 BepInEx\plugins 与 BepInEx\config 目录。
+
+
+三、安装方法（二选一）
+--------------------------------------------------------------------
+方式 A（使用发布压缩包推荐）：
+  解压 ObraDinnQuickSkip_v1.0.0.zip，将其中的 BepInEx 文件夹
+  直接复制到游戏根目录，与原有 BepInEx 文件夹合并即可。
+
+方式 B（手动单文件安装）：
+  将 ObraDinnQuickSkip.dll 复制到：
+  <游戏根目录>\BepInEx\plugins\
+
+【配置目录结构示例】（以 D:\Steam\steamapps\common\ObraDinn 为例，请替换为你的实际路径）
+  D:\Steam\steamapps\common\ObraDinn\
+  ├── ObraDinn.exe
+  ├── winhttp.dll
+  ├── doorstop_config.ini
+  └── BepInEx\
+      ├── LogOutput.log
+      ├── plugins\
+      │   └── ObraDinnQuickSkip.dll                  <-- 插件放这里
+      └── config\
+          └── com.custom.obradinn.quickskip.cfg      <-- 首次运行后自动生成
+
+
+四、配置文件与修改示例
+--------------------------------------------------------------------
+安装完成后启动一次游戏，系统会在以下路径自动生成配置文件（可用记事本打开编辑）：
+  <游戏根目录>\BepInEx\config\com.custom.obradinn.quickskip.cfg
+  示例路径：D:\Steam\steamapps\common\ObraDinn\BepInEx\config\com.custom.obradinn.quickskip.cfg
+
+完整配置文件默认内容示例：
+
+  ## Settings file was created by plugin Quick Skip (2nd Playthrough) v1.0.0
+  ## Plugin GUID: com.custom.obradinn.quickskip
+
+  [Dialog]
+  # 允许任意一次（包括第一次）进入死亡场景时按跳过键跳过黑屏音频播放
+  AlwaysAllowSkipDialog = true
+
+  # 无需按键，进入死亡场景后自动跳过黑屏音频播放（默认 false；设为 true 开启全自动秒跳）
+  AutoSkipDialog = false
+
+  [General]
+  # 总开关：true 开启 / false 关闭
+  Enabled = true
+
+  [Memory]
+  # 跳过首次死亡场景的强制等待与写日志动画：立即解锁日志页、立即开门或允许怀表直接寻尸
+  SkipFirstVisitWaitAndBookReveal = true
+
+  # 立即开门时播放开门音效提示
+  PlayDoorOpenSound = true
+
+常见搭配建议：
+- 想手动控制节奏、保留听几秒语音的自由：保持默认即可（AlwaysAllowSkipDialog = true, AutoSkipDialog = false）。
+- 纯速通刷成就、完全不想听黑屏音频：将 AutoSkipDialog 改为 true。
+
+
+五、验证是否生效
+--------------------------------------------------------------------
+进游戏触发一次死亡场景后，打开：
+  <游戏根目录>\BepInEx\LogOutput.log
+  （示例：D:\Steam\steamapps\common\ObraDinn\BepInEx\LogOutput.log）
+
+如果看到类似以下日志，说明 Mod 已正常生效：
+  [Info   :Quick Skip (2nd Playthrough)] Quick Skip (2nd Playthrough) 1.0.0 loaded!
+  [Info   :Quick Skip (2nd Playthrough)] Instant-unlocked moment '<moment_id>' (chainedCorpseHunt=False, doorOpened=True).
+
+
+六、卸载方法
+--------------------------------------------------------------------
+直接删除 <游戏根目录>\BepInEx\plugins\ObraDinnQuickSkip.dll 即可完全恢复原版流程，
+不影响已保存的游戏存档与 Steam 成就。
