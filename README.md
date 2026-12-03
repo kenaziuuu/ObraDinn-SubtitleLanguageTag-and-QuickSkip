@@ -8,8 +8,8 @@
 
 | Mod 名称 | 推荐周目 | 核心功能 | 目录以及下载地址 |
 | :--- | :--- | :--- | :--- |
-| **字幕语种标注**<br>`ObraDinnSubtitleLanguageTag` | 一周目 / 全周目 | 在所有非英语语音的字幕翻译前自动标注括号语种（如 `（俄语）`、`（台湾话）`），使用游戏原生字体，降低非英语听力辨识门槛 | [`字幕语种标注_SubtitleLanguageTag`](./字幕语种标注_SubtitleLanguageTag) [下载地址](https://github.com/kenaziuuu/ObraDinn-SubtitleLanguageTag-and-QuickSkip/releases/tag/subtitle-tag-v1.0.0)|
-| **快速跳过死亡场景**<br>`ObraDinnQuickSkip` | 二周目 / 成就党 | 首次观看死亡场景也可跳过黑屏音频；进入 3D 场景后立即解锁日志并开门/允许怀表寻尸，跳过强制等待与慢速写书动画 | [`快速跳过死亡场景_QuickSkip`](./快速跳过死亡场景_QuickSkip) [下载地址](https://github.com/kenaziuuu/ObraDinn-SubtitleLanguageTag-and-QuickSkip/releases/tag/quickskip-v1.0.0)|
+| **字幕语种标注**<br>`ObraDinnSubtitleLanguageTag` | 一周目 / 全周目 | 在所有非英语语音的字幕翻译前自动标注括号语种（如 `（俄语）`、`（台湾话）`），使用游戏原生字体，降低非英语听力辨识门槛 | [`字幕语种标注_SubtitleLanguageTag`](./字幕语种标注_SubtitleLanguageTag)  & [下载地址](https://github.com/kenaziuuu/ObraDinn-SubtitleLanguageTag-and-QuickSkip/releases/tag/subtitle-tag-v1.0.0)|
+| **快速跳过死亡场景**<br>`ObraDinnQuickSkip` | 二周目 / 成就党 | 首次观看死亡场景也可跳过黑屏音频；进入 3D 场景后立即解锁日志并开门/允许怀表寻尸，跳过强制等待与慢速写书动画 | [`快速跳过死亡场景_QuickSkip`](./快速跳过死亡场景_QuickSkip) &  [下载地址](https://github.com/kenaziuuu/ObraDinn-SubtitleLanguageTag-and-QuickSkip/releases/tag/quickskip-v1.0.0)|
 
 ---
 
